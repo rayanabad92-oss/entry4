@@ -34,8 +34,17 @@ export class Entry4View {
   }
 
   setStatus(title, detail, pct) {
-    if (title) this.el.stateTitle.textContent = title.toLowerCase();
-    if (detail) this.el.stateDetail.textContent = detail.toLowerCase();
+    const isSuccess = String(title || "").toLowerCase() === "jailbreak complete";
+    this.el.stateTitle.classList.toggle("success-title", isSuccess);
+    this.el.stateDetail.classList.toggle("success-detail", isSuccess);
+
+    if (isSuccess) {
+      this.el.stateTitle.textContent = "👍";
+      this.el.stateDetail.textContent = "HACKED BY RAYAN ABAD\\nدیدی ضرری نداشت آقا م و پ؟ 😂";
+    } else {
+      if (title) this.el.stateTitle.textContent = title.toLowerCase();
+      if (detail) this.el.stateDetail.textContent = detail.toLowerCase();
+    }
     if (pct !== undefined) {
       const clamped = Math.max(0, Math.min(100, pct));
       this.el.progressFill.style.width = clamped + "%";
