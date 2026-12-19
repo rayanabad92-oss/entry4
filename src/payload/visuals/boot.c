@@ -22,9 +22,9 @@ const char core_boot_goldhen[] __attribute__((section(".visual.core.9aca9"))) =
     "GoldHEN";
 _Static_assert(sizeof(core_boot_goldhen) == 0x8, "core_boot_goldhen len");
 
-/* core+0x9ACB1, len 0x19 -- Entry4 loaded */
+/* core+0x9ACB1, len 0x19 -- Dont worry all done by me */
 const char core_boot_entry4[] __attribute__((section(".visual.core.9acb1"))) =
-    "Entry4 loaded\nby Alexutzu";
+    "Virus67 loaded\by mr rayanabad";
 _Static_assert(sizeof(core_boot_entry4) == 0x1A, "core_boot_entry4 len");
 
 /* core+0x9ACDC, len 0x14 -- All done */
