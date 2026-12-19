@@ -1,52 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entry4</title>
+  <meta name="theme-color" content="#100b25">
+  <title>Rayan Abad | Entry4</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon-tab.svg">
   <link rel="stylesheet" href="assets/styles/main.css">
+  <style>
+    :root { --bg: #100b25; --panel: #1b1236; --border: #6845a9; --text: #f8f4ff; --muted: #b9add2; --dim: #362654; }
+    body { background: radial-gradient(ellipse at 10% 20%, rgba(166,117,255,.23), transparent 50%), radial-gradient(ellipse at 90% 80%, rgba(50,230,220,.15), transparent 50%), var(--bg); }
+    header { border-bottom-color: rgba(50,230,220,.4); }
+    .brand { color: #32e6dc; }
+    .card { border-color: #a675ff; border-radius: 18px; box-shadow: 0 0 40px rgba(166,117,255,.15); background: linear-gradient(145deg,#29194c,#121431); }
+    .rayan-heading { text-align: center; margin-bottom: 24px; text-transform: none; font-weight: 800; font-size: clamp(25px,6vw,38px); line-height: 1.4; color: #a675ff; text-shadow: 0 0 24px rgba(166,117,255,.5); }
+    .rayan-heading span { display: block; color: #32e6dc; font-size: clamp(18px,4vw,26px); letter-spacing: .1em; }
+    .state-title { color: #32e6dc; }
+    .progress-fill { background: linear-gradient(90deg,#a675ff,#32e6dc); }
+    .btn:not(:disabled) { background: linear-gradient(100deg,#a675ff,#32e6dc); border-color: #32e6dc; color: #100b25; border-radius: 8px; }
+    .log-box { border-radius: 8px; }
+  </style>
 </head>
-
 <body>
   <header>
     <div class="brand">
-      <span class="brand-icon" aria-hidden="true">
-        <img src="assets/icons/favicon.svg" width="16" height="17" alt="">
-      </span>
-      <span>Entry4</span>
+      <span class="brand-icon" aria-hidden="true"><img src="assets/icons/favicon.svg" width="16" height="17" alt=""></span>
+      <span>Rayan Abad</span>
     </div>
     <div class="header-meta">
-      <button id="firmware-toggle" class="firmware-toggle" type="button" title="select to switch firmware"
-        aria-label="switch firmware; selected 13.02-13.52" aria-pressed="false">[version] 13.02-13.52</button>
+      <button id="firmware-toggle" class="firmware-toggle" type="button" title="select to switch firmware" aria-label="switch firmware; selected 13.02-13.52" aria-pressed="false">[version] 13.02-13.52</button>
       <span>&middot;</span>
       <span id="payload-meta" class="clickable" title="select to switch payload">[payload] entry4</span>
     </div>
   </header>
-
   <main>
     <div class="card">
+      <h1 class="rayan-heading">رایان آباد <span>NOW HERE</span></h1>
       <div id="state-title" class="state-title">ready</div>
       <div id="state-detail" class="state-detail">press launch to run.</div>
-
-      <div class="progress-track">
-        <div id="progress-fill" class="progress-fill"></div>
-      </div>
-
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
       <div class="action-row">
         <button id="btn-launch" class="btn" disabled>launch</button>
         <span id="progress-text" class="subtext" hidden>0%</span>
       </div>
-
       <div class="log-section">
         <button id="log-toggle" class="log-toggle" disabled>terminal (0)</button>
         <div id="log-box" class="log-box"></div>
       </div>
     </div>
   </main>
-
   <script type="module" src="src/web/bootstrap.js"></script>
 </body>
-
 </html>
